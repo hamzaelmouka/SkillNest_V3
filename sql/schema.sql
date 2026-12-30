@@ -57,16 +57,3 @@ CREATE TABLE IF NOT EXISTS enrollments (
     UNIQUE (user_id, course_id)
 );
 
-CREATE TABLE IF NOT EXISTS lessons (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    course_id INT NOT NULL,
-    titre VARCHAR(150) NOT NULL,
-    position INT NOT NULL CHECK (position > 0),
-    duration_minutes INT NOT NULL CHECK (duration_minutes > 0),
-
-    FOREIGN KEY (course_id)
-        REFERENCES courses(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-    UNIQUE (course_id, position)
-);

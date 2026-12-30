@@ -79,14 +79,6 @@ INSERT INTO users (nom, email, password_hash) VALUES
 ('Hamza Berrada',  'hamza@skillnest.ma',   @apprenant),
 ('Nadia Fassi',    'nadia@skillnest.ma',   @apprenant);
 
-INSERT INTO lessons (course_id, titre, position, duration_minutes) VALUES
-(1,'Introduction',1,10), (1,'Notions de base',2,25), (1,'Exercice pratique',3,40),
-(2,'Introduction',1,12), (2,'Notions de base',2,30), (2,'Exercice pratique',3,35),
-(3,'Introduction',1,8),  (3,'Notions de base',2,20), (3,'Exercice pratique',3,45),
-(4,'Introduction',1,15), (4,'Notions de base',2,28), (4,'Exercice pratique',3,50),
-(5,'Introduction',1,10), (5,'Notions de base',2,22), (5,'Exercice pratique',3,30),
-(6,'Introduction',1,14), (6,'Notions de base',2,26), (6,'Exercice pratique',3,38);
-
 INSERT INTO enrollments (user_id, course_id, progression) VALUES
 (2,1,50), (2,2,20),  (2,3,0),
 (3,1,100),(3,4,35),

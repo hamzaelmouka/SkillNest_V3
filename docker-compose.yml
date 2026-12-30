@@ -2,7 +2,7 @@
 services:
   web:
     build: .
-    container_name: skillnest-web
+    container_name: skillnest-v3-web
     ports:
       - "8080:80"
     volumes:
@@ -12,15 +12,24 @@ services:
 
   db:
     image: mysql:8.4
-    container_name: skillnest-v2-db
+    container_name: skillnest-v3-db
     environment:
       MYSQL_ROOT_PASSWORD: root
     ports:
       - "3307:3306"
     volumes:
-      - skillnest_v2_data:/var/lib/mysql
+      - skillnest_v3_data:/var/lib/mysql
       - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
       - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: skillnest-v3-pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
 
 volumes:
-  skillnest_v2_data:
+  skillnest_v3_data:
