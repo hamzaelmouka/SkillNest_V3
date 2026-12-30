@@ -15,12 +15,12 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $cours = $req->fetch(PDO::FETCH_ASSOC);
 
     // 3. Récupérer les leçons du cours
-    if ($cours) {
-        $req = $pdo->prepare("SELECT * FROM lessons 
-        WHERE course_id = :id ORDER BY position ASC");
-        $req->execute(['id' => $id]);
-        $lessons = $req->fetchAll(PDO::FETCH_ASSOC);
-    }
+    // if ($cours) {
+    //     $req = $pdo->prepare("SELECT * FROM lessons 
+    //     WHERE course_id = :id ORDER BY position ASC");
+    //     $req->execute(['id' => $id]);
+    //     $lessons = $req->fetchAll(PDO::FETCH_ASSOC);
+    // }
 
 } else {
     $cours = false;
@@ -95,30 +95,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
                 <?php endif; ?>
             </p>
             <!-- Programme des leçons -->
-            <h2>Programme du cours</h2>
-            <?php if (!empty($lessons)): ?>
-                <?php foreach ($lessons as $lesson): ?>
-                    <div class="lesson">
-                        <h3>
-                            <?= htmlspecialchars($lesson['titre']) ?>
-                        </h3>
-                        <p>
-                            Leçon <?= htmlspecialchars($lesson['position']) ?>
-                        </p>
-                        <p>
-                            Durée :
-                            <?= htmlspecialchars($lesson['duration_minutes']) ?>
-                            minutes
-                        </p>
-                    </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>Aucune leçon disponible pour ce cours.</p>
-            <?php endif; ?>
-        <?php else: ?>
-            <h2>Cours introuvable</h2>
-            <p>Ce cours n'existe pas ou n'est pas publié.</p>
-        <?php endif; ?>
+            <!-- ; -->
         <a href="index.php" class="btn">
             Retour au cours
         </a>
